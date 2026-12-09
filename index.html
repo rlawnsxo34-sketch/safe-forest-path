@@ -766,16 +766,52 @@
             transition: background 0.25s ease, border-color 0.25s ease;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 767px) {
+            #game-screen {
+                height: 100vh;
+                height: 100dvh;
+                overflow-y: auto;
+                overflow-x: hidden;
+                -webkit-overflow-scrolling: touch;
+            }
+            #game-screen > header {
+                position: sticky;
+                top: 0;
+                z-index: 60;
+            }
+            #game-screen > main {
+                flex: none;
+                height: auto;
+                overflow: visible;
+            }
+            #game-board-pane {
+                height: auto;
+                padding: 0.75rem 0.75rem 0.5rem 0.75rem;
+            }
             #yut-board {
-                width: min(86vw, 38vh);
-                height: min(86vw, 38vh);
+                width: min(88vw, 410px);
+                height: min(88vw, 410px);
+                max-width: 100%;
                 border-width: 3.5px;
                 border-radius: 1.35rem;
                 box-shadow:
                     0 8px 20px rgba(30, 47, 35, 0.12),
                     inset 0 0 0 3px var(--paper-ivory),
                     inset 0 0 0 4.5px var(--board-inner);
+            }
+            #game-dashboard-pane {
+                height: auto;
+                overflow: visible;
+                padding-bottom: 2.5rem;
+            }
+            #team-dashboard-card {
+                flex: none;
+                overflow: visible;
+            }
+            #team-dashboard {
+                overflow: visible;
+                max-height: none;
+                padding-right: 0;
             }
             .glass-panel { border-radius: 1.15rem; }
             .glass-btn { border-radius: 0.7rem; }
@@ -1340,7 +1376,7 @@
 
         <main class="flex-1 flex flex-col md:flex-row min-h-0 relative z-40 overflow-hidden">
             <!-- 좌측: 숲속 생태 지도 윷판 컨테이너 -->
-            <div class="relative p-2.5 md:p-6 flex items-center justify-center shrink-0 h-[44vh] md:h-auto md:flex-[1.85] lg:flex-[2.65]">
+            <div id="game-board-pane" class="relative p-2.5 md:p-6 flex items-center justify-center shrink-0 h-[44vh] md:h-auto md:flex-[1.85] lg:flex-[2.65]">
                 <div id="board-container">
                     <div id="yut-board">
                         <svg id="board-lines"></svg>
@@ -1349,7 +1385,7 @@
             </div>
 
             <!-- 우측: 스프링 노트 & 조별 학습 카드 대시보드 -->
-            <div class="flex flex-col p-3 md:p-5 shrink-0 h-[56vh] md:h-auto md:flex-[1.15] lg:flex-[1.35] border-t-2 md:border-t-0 md:border-l-2 overflow-hidden" style="background:var(--dashboard-bg); border-color:var(--sage-border);">
+            <div id="game-dashboard-pane" class="flex flex-col p-3 md:p-5 shrink-0 h-[56vh] md:h-auto md:flex-[1.15] lg:flex-[1.35] border-t-2 md:border-t-0 md:border-l-2 overflow-hidden" style="background:var(--dashboard-bg); border-color:var(--sage-border);">
                 <!-- 상단 스프링 노트 카드: 윷 던지기 & 탐험 일지 -->
                 <div class="spiral-note-card shrink-0 mb-2.5 md:mb-4 p-3 md:p-4">
                     <div class="spiral-rings-top">
@@ -1382,7 +1418,7 @@
                 </div>
 
                 <!-- 하단 스프링 워크북: 조별 학습 카드 리스트 -->
-                <div class="flex-1 flex flex-col min-h-0 rounded-2xl border-2 p-2.5 md:p-3.5" style="background:#FAFDF6; border-color:#B7D1BC;">
+                <div id="team-dashboard-card" class="flex-1 flex flex-col min-h-0 rounded-2xl border-2 p-2.5 md:p-3.5" style="background:var(--paper-ivory); border-color:var(--sage-border);">
                     <div class="shrink-0 flex items-center justify-between mb-2 pb-1.5 border-b" style="border-color:#D5E6D7;">
                         <h2 class="text-xs md:text-sm font-black tracking-wide flex items-center gap-1.5" style="color:#2E5A3C;">
                             <span>🚩</span> <span>우리 조 말 움직이기 (조별 현황판)</span>
